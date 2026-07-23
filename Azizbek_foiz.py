@@ -1,5 +1,5 @@
 def act_price(pro:dict):
-    return pro["price"] * (1 - pro["discount"])
+    return (pro["name"],pro["price"] * (1 - pro["discount"]))
 
 if __name__ == "__main__":
     products = [
@@ -8,6 +8,6 @@ if __name__ == "__main__":
         {"name": "Pepsi", "price": 300, "discount": 0.15},
         {"name": "Water", "price": 50, "discount": 0}
     ]
-    for product in products:
-        print(f"{product['name']}: {act_price(product)}")
-    
+    for name, price in map(act_price, products):
+        print(f"{name}: {price}")
+        
